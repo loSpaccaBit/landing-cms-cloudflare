@@ -1,0 +1,43 @@
+---
+import Card from "./ui/card.astro";
+
+export interface Props {
+  config: any;
+}
+const { config = {} } = Astro.props;
+const {
+  title = "",
+  items = [],
+} = config;
+const list: any[] = Array.isArray(items) ? items : [];
+---
+
+<section class="py-16">
+  <div class="container">
+    {title && <h2 class="mb-10 text-center text-3xl font-bold" set:html={title}></h2>}
+    {list.length > 0 && (
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((item) => (
+          <Card class="flex flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-lg">
+            {item.image_url && (
+              <div class="aspect-video w-full overflow-hidden">
+                <img
+                  src={item.image_url}
+                  alt={item.title || ""}
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+            )}
+            <div class="p-6">
+              {item.title && <h3 class="text-lg font-semibold" set:html={item.title}></h3>}
+              {item.description && (
+                <p class="mt-2 text-muted-foreground" set:html={item.description}></p>
+              )}
+            </div>
+          </Card>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

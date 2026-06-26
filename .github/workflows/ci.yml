@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install dependencies
+        # Nessun package-lock committato: usa npm install come fallback sicuro
+        run: npm install
+
+      - name: Typecheck Worker
+        working-directory: worker
+        run: npx tsc --noEmit
+
+      - name: Build Editor
+        run: npm run build --workspace editor
+
+      - name: Build Astro template
+        # L'astro build fa fetch a build-time verso il Worker CMS.
+        # In CI non c'e' un Worker attivo: usiamo env temporanei.
+        # Se la fetch fallisce, lo step non blocca la pipeline.
+        continue-on-error: true
+        env:
+          CMS_API_URL: http://localhost:8787
+          CMS_READ_TOKEN: test
+          SITE_SLUG: test
+        run: npm run build --workspace astro-template

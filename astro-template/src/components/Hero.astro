@@ -1,0 +1,36 @@
+---
+import Button from "./ui/button.astro";
+
+export interface Props {
+  config: any;
+}
+const { config = {} } = Astro.props;
+const {
+  title = "",
+  subtitle = "",
+  image_url = "",
+  cta_text = "",
+  cta_url = "",
+} = config;
+---
+
+<section
+  class:list={[
+    "relative flex min-h-[60vh] items-center overflow-hidden",
+    image_url ? "" : "bg-muted",
+  ]}
+  style={image_url ? `background-image:url('${image_url}');background-size:cover;background-position:center` : undefined}
+>
+  {image_url && <div class="absolute inset-0 bg-black/40"></div>}
+  <div class="container relative z-10 py-16">
+    {title && <h1 class:list={["text-4xl font-bold md:text-6xl", image_url ? "text-white" : ""]} set:html={title}></h1>}
+    {subtitle && (
+      <p class:list={["mt-4 text-lg", image_url ? "text-white/90" : "text-muted-foreground"]} set:html={subtitle}></p>
+    )}
+    {cta_text && (
+      <div class="mt-8">
+        <Button href={cta_url} variant={image_url ? "secondary" : "default"} size="lg">{cta_text}</Button>
+      </div>
+    )}
+  </div>
+</section>

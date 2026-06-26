@@ -1,0 +1,45 @@
+name: ✨ Feature request
+description: Suggerisci una nuova funzionalità o un miglioramento
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie per il tuo suggerimento! Descrivi la funzionalità che vorresti vedere nel progetto.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema
+      description: Il problema o il bisogno che questa feature dovrebbe risolvere.
+      placeholder: "Mi trovo spesso nella situazione in cui..."
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Soluzione proposta
+      description: Descrivi la soluzione o la funzionalità che immagini.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative considerate
+      description: Altre soluzioni o approcci che hai valutato.
+    validations:
+      required: false
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impatto
+      description: Chi beneficia di questa feature e come. Eventuali implicazioni su performance, sicurezza, ecc.
+    validations:
+      required: false
+  - type: textarea
+    id: mockup
+    attributes:
+      label: Mockup / Link
+      description: Allega mockup, screenshot o link di riferimento (es. ispirazioni, documentazione).
+    validations:
+      required: false

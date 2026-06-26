@@ -1,0 +1,31 @@
+---
+export interface Props {
+  config: any;
+}
+const { config = {} } = Astro.props;
+const {
+  title = "",
+  images = [],
+} = config;
+const list: any[] = Array.isArray(images) ? images : [];
+---
+
+<section class="py-16">
+  <div class="container">
+    {title && <h2 class="mb-10 text-center text-3xl font-bold" set:html={title}></h2>}
+    {list.length > 0 && (
+      <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        {list.map((img) => (
+          <div class="aspect-square overflow-hidden rounded-lg bg-muted">
+            <img
+              src={img.url}
+              alt={img.alt || ""}
+              loading="lazy"
+              class="h-full w-full object-cover transition duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

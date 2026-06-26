@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Discussions
+    url: https://github.com/loSpaccaBit/landing-cms-cloudflare/discussions
+    about: Per domande generali, idee e supporto, apri una discussion invece di un'issue.
+  - name: 🔒 Security Report
+    url: https://github.com/loSpaccaBit/landing-cms-cloudflare/security/advisories/new
+    about: Per vulnerabilità di sicurezza, usa GitHub Security Advisory (NON aprire un'issue pubblica).

@@ -1,0 +1,77 @@
+name: 🐛 Bug report
+description: Segnala un bug per aiutarci a migliorare il progetto
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie per dedicare del tempo a segnalare un bug! Compila il modulo qui sotto con il maggior dettaglio possibile.
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrizione
+      description: Una descrizione chiara e concisa del bug.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Passaggi per riprodurre
+      description: Sequenza di passaggi per riprodurre il comportamento.
+      placeholder: |
+        1. Vai su '...'
+        2. Clicca su '...'
+        3. Vedi l'errore
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento atteso
+      description: Cosa ti aspettavi che accadesse?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportamento attuale
+      description: Cosa è successo invece?
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Sistema operativo
+      placeholder: "es. macOS 14.4, Ubuntu 22.04, Windows 11"
+    validations:
+      required: true
+  - type: input
+    id: node-version
+    attributes:
+      label: Versione Node
+      placeholder: "es. 20.11.0"
+    validations:
+      required: true
+  - type: input
+    id: wrangler-version
+    attributes:
+      label: Versione Wrangler
+      placeholder: "es. 3.60.0"
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log / Errori
+      description: Incolla qui eventuali log o messaggi di errore rilevanti. Usa blocchi di codice.
+      render: shell
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Contesto aggiuntivo
+      description: Aggiungi qualsiasi altro contesto, screenshot o informazione utile sul problema.
+    validations:
+      required: false

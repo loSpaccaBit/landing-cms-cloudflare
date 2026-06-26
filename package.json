@@ -1,0 +1,14 @@
+{
+  "name": "cms-cloudflare-template",
+  "private": true,
+  "workspaces": ["worker", "editor", "astro-template"],
+  "scripts": {
+    "dev:worker": "wrangler dev --cwd worker",
+    "dev:editor": "npm run dev --workspace editor",
+    "dev:astro": "npm run dev --workspace astro-template",
+    "build:editor": "npm run build --workspace editor",
+    "build:astro": "npm run build --workspace astro-template",
+    "deploy:worker": "wrangler deploy --cwd worker",
+    "seed": "node scripts/seed-local.js"
+  }
+}

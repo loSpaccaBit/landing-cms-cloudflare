@@ -1,0 +1,69 @@
+---
+import "../styles/global.css";
+import type { SiteContent } from "../lib/cms";
+import { buildShadcnVars, themeVarsToCss } from "../lib/theme";
+
+interface Props {
+  content: SiteContent;
+}
+const { content } = Astro.props;
+const { settings, site } = content;
+const theme = settings?.theme;
+
+const vars = buildShadcnVars(theme);
+const varsCss = themeVarsToCss(vars);
+
+const font = theme?.font_family || "Inter";
+const isGoogleFont = ["Inter", "Roboto", "Open Sans"].includes(font);
+const title = settings?.meta_title || site?.name || "Landing";
+const description = settings?.meta_description || "";
+const favicon = theme?.favicon_url || "/favicon.svg";
+const logo = theme?.logo_url;
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={favicon} />
+
+    {isGoogleFont && <link rel="preconnect" href="https://fonts.googleapis.com" />}
+    {isGoogleFont && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />}
+    {isGoogleFont && (
+      <link
+        href={`https://fonts.googleapis.com/css2?family=${font.replace(/ /g, "+")}:wght@400;500;600;700&display=swap`}
+        rel="stylesheet"
+      />
+    )}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={site?.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <style is:global set:html={varsCss} />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <header class="border-b bg-background/95 backdrop-blur">
+      <div class="container flex h-16 items-center">
+        <a href="/" class="inline-flex items-center" aria-label={site?.name}>
+          {logo ? (
+            <img src={logo} alt={site?.name} class="h-8 w-auto" />
+          ) : (
+            <span class="text-lg font-semibold">{site?.name}</span>
+          )}
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+---
+import { Twitter, Facebook, Instagram, Linkedin, Github } from "lucide-astro";
+
+export interface Props {
+  config: any;
+}
+const { config = {} } = Astro.props;
+const {
+  copyright_text = "",
+  links = [],
+  social_links = [],
+} = config;
+
+const navLinks: any[] = Array.isArray(links) ? links : [];
+const socials: any[] = Array.isArray(social_links) ? social_links : [];
+
+const year = new Date().getFullYear();
+const copyright = copyright_text || `© ${year}`;
+
+const socialIcons: Record<string, any> = {
+  twitter: Twitter,
+  x: Twitter,
+  facebook: Facebook,
+  instagram: Instagram,
+  linkedin: Linkedin,
+  github: Github,
+};
+const platformKey = (p: string) => (p || "").toLowerCase().trim();
+---
+
+<footer class="mt-20 border-t bg-foreground text-background">
+  <div class="container grid gap-8 py-10 md:grid-cols-3">
+    <div class="flex items-center">
+      <p class="text-sm opacity-80" set:html={copyright}></p>
+    </div>
+
+    {navLinks.length > 0 && (
+      <nav class="flex flex-wrap items-center gap-x-6 gap-y-2 md:justify-center" aria-label="Link utili">
+        {navLinks.map((l) => (
+          <a href={l.url} class="text-sm opacity-80 transition hover:opacity-100 hover:underline">{l.label}</a>
+        ))}
+      </nav>
+    )}
+
+    {socials.length > 0 && (
+      <div class="flex flex-wrap items-center gap-3 md:justify-end">
+        {socials.map((s) => {
+          const key = platformKey(s.platform);
+          const Icon = socialIcons[key];
+          const label = s.platform || "Social";
+          return (
+            <a
+              href={s.url}
+              aria-label={label}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-background/15 transition hover:bg-secondary hover:text-secondary-foreground"
+            >
+              {Icon ? <Icon class="h-4 w-4" /> : <span class="text-xs">{label}</span>}
+            </a>
+          );
+        })}
+      </div>
+    )}
+  </div>
+</footer>
